@@ -59,7 +59,9 @@ function collect() {
   const chunks = [];
   for (const f of files) {
     const src = f.replace(homedir(), "~");
-    for (const text of chunk(readFileSync(f, "utf8"))) {
+    let body;
+    try { body = readFileSync(f, "utf8"); } catch { continue; } // ponytail: a file moved mid-run (another session tidying) is skipped, not fatal
+    for (const text of chunk(body)) {
       if (text.trim().length < 40) continue;
       chunks.push({ id: createHash("sha1").update(src + text).digest("hex"), text, source: src });
     }
