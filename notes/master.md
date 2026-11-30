@@ -65,8 +65,7 @@ Current state only: what each project is doing and what ships next. Updated 2026
 
 - [ ] Eponym: the Mac 2.0.1 build is in review. The iPhone store name is Eponym now, so check the Mac listing matches before it clears.
 
-- [ ] Product Hunt: eight launches are scheduled (Machaon Oct 27 through Vancouver Vice Nov 6, see the Updated line above). The Melete share image shipped 2026-10-30. X threads go out on each launch day.
-- [ ] Product Hunt backfill: three scheduled, four waiting. Sighting Nov 13, Blackcomb Nov 20, Turing Nov 27. Noema, Tripwire and Mirage wait until Product Hunt opens their dates, since it only schedules 30 days ahead. Seamark is dropped (archived). Turing's maker comment did not save; Joshua pastes it on launch day. Sighting's launch kit is in its repo. Cyllene still shows a Nov 4 Product Hunt date on its wiki page and is not in this plan; confirm before scheduling.
+- [ ] Product Hunt: Costanza is scheduled for Nov 30, Keyrate for Dec 1, Elah for Dec 2 and Temida for Dec 3. The October and early November launches and the Sighting, Blackcomb and Turing backfill are past dates. Noema, Tripwire and Mirage wait until Product Hunt opens their dates, since it only schedules 30 days ahead. X threads go out on each launch day. Cyllene still shows a Nov 4 Product Hunt date on its wiki page and is not in this plan; confirm before scheduling.
 
 - [ ] Rejected as spam lookalikes (2026-11-07): Elah, Co-Stanza and Sighting, all six threads answered. Co-Stanza is live on iPhone and Mac; the other two wait on Apple. Plaintxt iOS and Mac 1.1.0 are live (checked 2026-11-29).
 
