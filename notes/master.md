@@ -74,7 +74,7 @@ Current state only: what each project is doing and what ships next. Updated 2026
 
 - [ ] Tocks: iOS 6.0.1 was rejected under 2.5.4 on 2026-11-13 (background audio is real; reply sent asking approval as a bug fix build, no code change). Mac 6.0.1 last checked WAITING_FOR_REVIEW on 2026-11-08. 6.1 (Watch app embedded, Watch shots, native work) ships on Joshua's yes.
 
-- [ ] Headers: 16 App Store headers are WAITING_FOR_REVIEW (epiphany, echo, bugle, melete, machaon, pan, patois, temida, kernel, bcgd, eponym, gastown, nimble, icelus, coda, toroid). Atlin, Scrounger and Blackcomb have no live iOS version, so their headers go on the store page with the next version. Plain's header goes on with its 3.3.0 submission. Placing an approved header on the live page is _attic/store-headers/place.py --go, on Joshua's yes.
+- [ ] Headers: 16 App Store headers are WAITING_FOR_REVIEW (epiphany, echo, bugle, melete, machaon, pan, patois, temida, kernel, bcgd, eponym, gastown, nimble, davey, coda, toroid). Atlin, Scrounger and Blackcomb have no live iOS version, so their headers go on the store page with the next version. Plain's header goes on with its 3.3.0 submission. Placing an approved header on the live page is _attic/store-headers/place.py --go, on Joshua's yes.
 
 - [ ] App Review replies: three 4.3 replies are sent (Atlin iOS, Tocks iOS, Tocks Mac). Cartons and Scrounger already replied and wait on Apple. Scrounger was resubmitted on 2026-10-31 with a new build. No further reply without Joshua's yes.
 
