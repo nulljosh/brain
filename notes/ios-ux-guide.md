@@ -76,7 +76,7 @@ Onboarding exists only in epiphany, kernel, machaon, temida (loose grep, verify 
 **Phase 1, ship blockers, in this order (worst risk for the user group first).**
 1. **talli** (disability users): kill 31 fixed fonts, labels on every control, AX5 pass, high contrast.
 2. **machaon** (health): VoiceOver pass, 1 label is not enough, chart summaries via `.accessibilityChartDescriptor`.
-3. **echo, numen, noema, keyrate, tocks, turing**: replace fixed fonts with text styles or ScaledMetric.
+3. **echo, numen, ergot, keyrate, tocks, turing**: replace fixed fonts with text styles or ScaledMetric.
 4. **coda, gastown, cyllene, plaintxt, mailbag**: labels on every button, text styles.
 5. **airwell, patois**: Reduce Motion alternatives.
 
