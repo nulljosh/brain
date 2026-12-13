@@ -86,7 +86,7 @@ Current state only: what each project is doing and what ships next. Updated 2026
 - [ ] Gastown: iOS and Mac 2.0.0 have builds attached and listing text, not submitted. Apple's screenshot upload fails on every new set, so retry it, then ask Apple developer support if it lasts. Submit both only on Joshua's yes.
 
 - [ ] Scrounger: iOS 1.0.0 was rejected under 1.2 (user content) and 4.2.2. Fixed with a first-launch terms screen, a Report listing and Block on posters (hides at once, mails the developer through the Worker), notes rewritten, and resubmitted 2026-11-21. Joshua's step: a screen recording of Report and Block on a real phone, if Apple asks.
-- [ ] Cartons: iOS 1.1.0 has waited for review since 2026-11-07 and was never rejected. macOS 1.0.0 is live. The 4.3(a) appeals went out 2026-10-25 (Mac) and 2026-10-26 (iPhone). Nothing goes out without Joshua's yes.
+- [ ] Cartons: iOS 1.1.0 is still rejected as of 2026-12-13 (it had waited for review since 2026-11-07). macOS 1.0.0 is live. The 4.3(a) appeals went out 2026-10-25 (Mac) and 2026-10-26 (iPhone). Nothing goes out without Joshua's yes.
 
 
 - [ ] Joshua: Temida. iPhone and Mac 1.1.0 in review.
