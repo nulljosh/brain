@@ -1,6 +1,6 @@
 # Master
 
-Current state only: what each project is doing and what ships next. Updated 2026-12-22.
+Current state only: what each project is doing and what ships next. Updated 2026-12-23.
 
 ## Active Projects
 
@@ -103,7 +103,7 @@ Current state only: what each project is doing and what ships next. Updated 2026
 
 - [ ] Melete: 3.1.1 is out (2026-11-21), with the daily idea seeded from X bookmarks. v3.1.0 was released 2026-11-01. Earlier status: iOS 3.1 was WAITING_FOR_REVIEW (submitted 2026-10-19), and Mac 3.1 was resubmitted 2026-10-25 with the Sign in with Apple entitlement and waits too. 3.2 (simpler feed, lamp splash, Melete name) is built and submits once 3.1 clears, with Joshua's yes. Home is melete.jaybulb.com; thinkpond. and hikko. still serve.
 
-- [ ] Machaon: Mac 2.3.5 was resubmitted 2026-10-25 after the keychain fix (data protection keychain, sandboxed, renamed from Healstack). Waiting for review.
+- [ ] Comfrey (ex-Machaon): web 3.1 is live with the face scan, new icon and welcome screen. Mac 2.3.6 is live and still called Machaon. Next: bring 3.1 to the Mac app and submit it, scan on a real iPhone, one real Pro purchase.
 
 - [ ] Mailbag: on iPhone and iPad, Gmail signs in with a Google app password over IMAP (resubmitted 2026-11-21). Mac 1.0 is live; iPhone 1.0 is waiting for App Review; Mac 1.0.1 was submitted 2026-12-15 and is waiting for review. Epiphany needs a new build to ship; Machaon's 2.4.0 build carries the new stethoscope icon.
 
