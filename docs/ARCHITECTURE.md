@@ -11,7 +11,7 @@ On the Mac, `scripts/ingest.mjs` walks the Obsidian wiki and Code directory, chu
 | File | What it owns |
 |---|---|
 | `src/index.ts` | HTTP router. Handles `/` (the open map, from `public/`), `/api/search`, `/api/ask`, `/api/ingest`, `/mcp`. Auth gates everything except the map with a bearer token. Routes to tools.ts for all logic. |
-| `src/tools.ts` | Shared tool logic called by both REST and MCP. Two tools: `search_notes` (embeds query, runs Vectorize KNN, returns passages + scores + sources) and `ask_notes` (runs search, concatenates top passages as context, calls Workers AI chat model to synthesize an answer). |
+| `src/tools.ts` | Shared tool logic called by both REST and MCP. Two tools: `search_notes` (embeds query, takes the 20 closest passages from Vectorize, reorders them by shared words and a reranker model, returns passages + scores + sources) and `ask_notes` (runs search, concatenates top passages as context, calls Workers AI chat model to synthesize an answer). |
 | `src/mcp.ts` | Stateless JSON-RPC dispatcher implementing Model Context Protocol. Handles initialize, ping, tools/list, and tools/call. Returns tool results in MCP format. Same tools as REST; transport never diverges. |
 | `src/page.ts` | Static HTML landing page explaining the service. Public by design; holds no note content. |
 | `scripts/ingest.mjs` | CLI script that walks the Obsidian vault and Code directory, chunks markdown files on blank lines (1500 char max), creates content-hash IDs for deduplication, and POSTs batches of 50 to `/ingest`. Re-runs are idempotent. |
