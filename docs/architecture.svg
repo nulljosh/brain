@@ -14,21 +14,21 @@
 <rect x="24" y="300" width="240" height="68" rx="14" class="b n"/><text x="42" y="330" class="t">notes/</text><text x="42" y="351" class="s">public notes</text>
 <rect x="352" y="95" width="256" height="68" rx="14" class="b n"/><text x="370" y="125" class="t">scripts/ingest.mjs</text><text x="370" y="146" class="s">splits files into passages</text>
 <rect x="352" y="259" width="256" height="68" rx="14" class="b n"/><text x="370" y="289" class="t">scripts/atlas.mjs</text><text x="370" y="310" class="s">keeps only public files</text>
-<rect x="680" y="54" width="256" height="68" rx="14" class="b n"/><text x="698" y="84" class="t">Vectorize</text><text x="698" y="105" class="s">one entry per passage</text>
-<rect x="680" y="157" width="256" height="68" rx="14" class="b n"/><text x="698" y="187" class="t">Workers AI</text><text x="698" y="208" class="s">meaning in, answers out</text>
-<rect x="680" y="259" width="256" height="68" rx="14" class="b n"/><text x="698" y="289" class="t">The Worker</text><text x="698" y="310" class="s">src/index.ts, routes and token</text>
+<rect x="680" y="54" width="236" height="68" rx="14" class="b n"/><text x="698" y="84" class="t">Vectorize</text><text x="698" y="105" class="s">one entry per passage</text>
+<rect x="680" y="157" width="236" height="68" rx="14" class="b n"/><text x="698" y="187" class="t">Workers AI</text><text x="698" y="208" class="s">meaning in, answers out</text>
+<rect x="680" y="259" width="236" height="68" rx="14" class="b n"/><text x="698" y="289" class="t">The Worker</text><text x="698" y="310" class="s">src/index.ts, routes and token</text>
 <path d="M264 88H300M264 170H300M264 252H300M264 334H300M300 88V334" class="a"/>
 <path d="M300 129H346" class="a" marker-end="url(#h)"/>
 <path d="M300 293H346" class="a" marker-end="url(#h)"/>
 <path d="M608 129H640V88H674" class="a" marker-end="url(#h)"/>
 <path d="M608 293H674" class="a" marker-end="url(#h)"/>
 <path d="M780 259V231" class="a" marker-end="url(#h)"/>
-<path d="M860 259V240H948V88H942" class="a" marker-end="url(#h)"/>
+<path d="M860 259V240H942V88H922" class="a" marker-end="url(#h)"/>
 <circle cx="357" cy="387" r="5" fill="#f2a600"/><text x="370" y="392" class="h">Who uses it</text>
 <rect x="352" y="412" width="180" height="68" rx="14" class="b n"/><text x="370" y="442" class="t">The map</text><text x="370" y="463" class="s">open to anyone</text>
 <rect x="554" y="412" width="180" height="68" rx="14" class="b n"/><text x="572" y="442" class="t">Mac app</text><text x="572" y="463" class="s">same map, native</text>
 <rect x="756" y="412" width="180" height="68" rx="14" class="b n"/><text x="774" y="442" class="t">Claude Code</text><text x="774" y="463" class="s">MCP, needs the token</text>
-<path d="M740 327V368H442V406" class="a" marker-end="url(#h)"/>
+<path d="M740 327V368H500V406" class="a" marker-end="url(#h)"/>
 <path d="M740 368H644V406" class="a" marker-end="url(#h)"/>
 <path d="M846 327V406" class="a" marker-end="url(#h)"/>
 </svg>
