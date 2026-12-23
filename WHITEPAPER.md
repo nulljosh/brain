@@ -11,7 +11,7 @@ Cloudflare Worker indexes the Obsidian wiki and every `roadmap.md`,
 answers questions with Workers AI. No model is trained or fine-tuned, because
 fine-tuning bakes in a snapshot and these notes change daily; the notes stay
 the source of truth and the model only reads them fresh each time. Live,
-bearer-gated on every route, at
+with search behind a token, at
 [brain.jaybulb.com](https://brain.jaybulb.com). The page is an open map of what it holds; search has no UI,
 because the only consumers are Claude Code sessions and API calls, not a
 person clicking around.
