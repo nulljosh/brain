@@ -41,3 +41,6 @@ Spacing is 4, 8, 12, 16, 24, 32, 48, 96. Small corners are 8, buttons are fully 
 - Lines show which projects the search ties together, and only while you point at one.
 - The dots grow outward once, on load. Reduced motion skips it.
 - Every project is also in the list below, so nothing depends on colour or a mouse.
+
+## The footer
+The same dots, turning slowly, dithered on a 4x4 Bayer grid at 3 px a cell with scanlines and one bright sweep. It runs only while on screen and holds still for Reduce Motion.

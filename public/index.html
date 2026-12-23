@@ -60,7 +60,9 @@ footer{color:var(--sub);font-size:var(--t13);line-height:20px}
 .dir a{display:inline-block;min-height:44px;min-width:44px;padding:12px 0;color:var(--sub);text-decoration:none;font-size:var(--t15);line-height:20px}.dir a:hover{color:var(--fg);text-decoration:underline}
 .bar{max-width:1096px;margin:0 var(--s32);padding:var(--s32) 0 0;border-top:1px solid var(--rule);text-align:center}.bar p{margin:0}.bar span{white-space:nowrap}
 @media(min-width:1160px){.bar{margin-inline:auto}}
-#rise{height:clamp(200px,28vw,400px);margin-top:var(--s48)}
+#rise{position:relative;overflow:hidden;height:clamp(240px,30vw,420px);margin-top:var(--s48);pointer-events:none}
+#rise canvas{position:absolute;left:0;bottom:0;image-rendering:pixelated}
+#rise::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent 2.5px,var(--bg) 2.5px) 0 100%/3px 3px,linear-gradient(to top,transparent 2px,var(--bg) 2px) 0 100%/3px 3px}
 @media(max-width:720px){.story{grid-template-columns:1fr;gap:var(--s24);padding:0 20px 40px}.story img{width:56px;height:56px}.dir{grid-template-columns:repeat(2,1fr);padding:0 20px 56px}.bar{margin:0 20px}header,main{padding-left:20px;padding-right:20px}header{padding-top:var(--s24)}.kind ul{columns:1}.how ol{grid-template-columns:1fr;gap:var(--s24)}.how{margin-bottom:64px}}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -92,7 +94,7 @@ footer{color:var(--sub);font-size:var(--t13);line-height:20px}
     <div><h3>Project</h3><ul><li><a href="https://github.com/nulljosh/brain/commits/main">What's new</a></li><li><a href="https://github.com/nulljosh/brain/blob/main/PRIVACY.md">Privacy</a></li></ul></div>
   </nav>
   <div class="bar"><p><span>Brain, MIT License</span> &middot; <span>&copy; 2026 Joshua Trommel</span> &middot; <span>Made with &hearts; in Vancouver, BC</span></p></div>
-  <canvas id="rise" aria-hidden="true"></canvas>
+  <div id="rise" aria-hidden="true"><canvas></canvas></div>
 </footer>
 <script>
 const KIND={apps:'Apps',games:'Games',tools:'Tools',science:'Science and AI',writing:'Writing'},FADE=[.34,.55,.78,1];
@@ -135,12 +137,31 @@ function layout(){
 }
 const size=(el,ctx,w,h)=>{const d=devicePixelRatio||1;el.width=w*d;el.height=h*d;ctx.setTransform(d,0,0,d,0,0)};
 
-// The footer art: one great spiral coming up over the bottom edge, coloured by how much of each kind there is.
+// The footer art: one great spiral turning under the bottom edge, coloured by how much of each kind there is.
+// Drawn small, dithered on a 4x4 Bayer grid and scaled up 3x, with a bright scanline climbing through it.
+const CELL=3,BAYER=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(n=>(n+.5)/16);
+let art=null,artOn=false,artAt=0;
 function rise(){
-  const el=$('#rise'),ctx=el.getContext('2d'),w=el.clientWidth,h=el.clientHeight,v=paintbox(),s=w<720?9:14,mix=groups.flatMap(g=>Array(g.passages).fill(g.kind));
-  size(el,ctx,w,h);
-  for(let i=0;i<mix.length*4;i++){const[x,y]=seed(i,s);if(Math.abs(x)>w/2+s||y>s||-y>h)continue;ctx.fillStyle=v('--'+mix[(i*7919)%mix.length]);ctx.globalAlpha=Math.max(0,1-Math.hypot(x,y)/h)**.7;ctx.beginPath();ctx.arc(w/2+x,h+y,s*.6,0,7);ctx.fill()}
+  const box=$('#rise'),el=box.firstChild,w=Math.ceil(box.clientWidth/CELL),h=Math.ceil(box.clientHeight/CELL),v=paintbox(),mix=groups.flatMap(g=>Array(g.passages).fill(g.kind)),s=6;
+  el.width=w;el.height=h;el.style.width=w*CELL+'px';el.style.height=h*CELL+'px';
+  const rgb=Object.fromEntries(Object.keys(KIND).map(k=>{const n=parseInt(v('--'+k).slice(1),16);return[k,(255<<24|(n&255)<<16|(n>>8&255)<<8|n>>16)>>>0]}));
+  const ctx=el.getContext('2d'),img=ctx.createImageData(w,h),dots=[];
+  for(let i=0;s*Math.sqrt(i)<h;i++)dots.push([s*Math.sqrt(i+.5),i*GOLD,rgb[mix[(i*7919)%mix.length]]]);
+  art={w,h,ctx,img,px:new Uint32Array(img.data.buffer),dots,R:s*.66};
+  turn(still.matches?0:performance.now());
 }
+function turn(now){
+  const{w,h,ctx,img,px,dots,R}=art,t=now/1000,sweep=h-(t*16)%(h*1.5);px.fill(0);
+  for(const[r,a,color]of dots){
+    const x=w/2+r*Math.cos(a+t*.05),y=h-r*Math.sin(a+t*.05);if(y>h+R||x<-R||x>w+R)continue;
+    const glow=(1-r/h)**.6*(.82+.18*Math.sin(r*.12-t*1.6));
+    for(let j=Math.max(0,Math.ceil(y-R));j<Math.min(h,y+R);j++){const line=glow+Math.max(0,1-Math.abs(j-sweep)/7)*.5*glow;for(let i=Math.max(0,Math.ceil(x-R));i<Math.min(w,x+R);i++)if((i-x)**2+(j-y)**2<R*R&&line>BAYER[(j&3)*4+(i&3)])px[j*w+i]=color}
+  }
+  ctx.putImageData(img,0,0);
+}
+const spin=now=>{if(!artOn||still.matches)return;if(now-artAt>40){artAt=now;turn(now)}requestAnimationFrame(spin)};
+new IntersectionObserver(([e])=>{const was=artOn;artOn=e.isIntersecting&&!!art;if(artOn&&!was)requestAnimationFrame(spin)}).observe($('#rise'));
+still.addEventListener('change',()=>{if(art){turn(0);if(artOn)requestAnimationFrame(spin)}});
 const LABEL='500 12px "Tree Sans",system-ui,sans-serif',paintbox=()=>{const css=getComputedStyle(document.documentElement);return n=>css.getPropertyValue(n).trim()};
 
 function draw(now){
