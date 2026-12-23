@@ -5,4 +5,4 @@ cd "$(dirname "$0")/.."
 rsync -a --exclude .obsidian notes/ "$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents/Code/notes/"
 set -a; . ./.env.local; set +a
 node ingest.mjs
-node atlas.mjs   # the open page's data; goes live on the next deploy
+node atlas.mjs      # the open page's data; goes live on the next deploy

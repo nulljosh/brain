@@ -1,0 +1,32 @@
+name: Brain
+options:
+  bundleIdPrefix: com.jaybulb
+  deploymentTarget: { macOS: "14.0" }
+settings:
+  SWIFT_VERSION: "6.0"
+  MARKETING_VERSION: "1.0.0"
+  CURRENT_PROJECT_VERSION: "1"
+targets:
+  Brain:
+    type: application
+    platform: macOS
+    sources:
+      - Sources
+      - path: ../Brain.icon
+      - path: ../public/atlas.json
+        buildPhase: resources
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.jaybulb.brain
+      ASSETCATALOG_COMPILER_APPICON_NAME: Brain
+      ENABLE_HARDENED_RUNTIME: YES
+      CODE_SIGN_STYLE: Automatic
+    info:
+      path: Sources/Info.plist
+      properties:
+        LSApplicationCategoryType: public.app-category.productivity
+        NSHumanReadableCopyright: "© 2026 Joshua Trommel. MIT License."
+    entitlements:
+      path: Sources/Brain.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true

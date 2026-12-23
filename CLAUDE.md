@@ -3,8 +3,9 @@
 My notes, and search over them. A Cloudflare Worker with an open page at brain.jaybulb.com and a bearer-gated `/api` and `/mcp`. Can be added to Claude Code as an MCP server, see the README.
 
 - `src/index.ts` routes and auth gate, `src/tools.ts` search and ask, `src/mcp.ts` tool schema
-- `public/index.html` is the page: one dot per passage, grouped by project, coloured by how recently the file changed. No token, no input
-- `atlas.mjs` writes `public/atlas.json` for it. It fails closed: a file is named only if it is on `origin/main` of a public repo, the rest is one number. Never loosen that
+- `public/index.html` is the page: one dot per passage, grouped by project, coloured by kind (`KINDS` in `atlas.mjs`), faded by age. No token, no input
+- `atlas.mjs` writes `public/atlas.json` for it. It fails closed: only files on `origin/main` of a public repo go in, and the private count stays out too. Never loosen that. `near` comes from the live search, so run it after an ingest
+- `mac/` is the SwiftUI app (xcodegen). `MapLayout` mirrors `layout()` in the page, so change both
 - `ingest.mjs` indexes the vault, the journal's `_posts` and each repo's standard docs. It puts the file path in each passage and skips `jt-*`
 - `public/tokens.css` is the only place colour, type and space are set. `brand/BRAND.md` has the rules
 - Vectorize holds note chunks, Workers AI does embeddings and the answer. No model is trained; the notes stay the truth

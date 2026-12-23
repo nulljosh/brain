@@ -2,7 +2,7 @@
 
 Brain answers questions about your own notes. It reads everything you have written across your wiki and your projects, including roadmaps and readme files, and keeps a searchable copy. Ask it something in plain English and it finds the passages that actually relate to the question by meaning rather than by matching words, then either hands them back or writes the answer for you.
 
-It is one small program on Cloudflare, at `brain.jaybulb.com`. The page there is an open map of what it holds, which names only files already public on GitHub. Search is locked behind a key and exists to be asked things by Claude Code and by other software.
+It is one small program on Cloudflare, at `brain.jaybulb.com`. The page there is an open map of what it holds, which shows only files already public on GitHub. Search is locked behind a key and exists to be asked things by Claude Code and by other software.
 
 ## How it runs
 
