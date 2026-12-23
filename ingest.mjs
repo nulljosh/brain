@@ -13,10 +13,12 @@ const URL_BASE = process.env.BRAIN_URL ?? "https://brain.jaybulb.com";
 const MAX = 1500; // chars; bge-base handles ~512 tokens
 
 const SKIP = new Set(["node_modules", "_attic", "_external", "build", "dist", "DerivedData", "Pods", "target", "Intermediate", "Saved", "Binaries"]);
+// jt-* are worktrees of joshuatree: the same docs 24 times over, which crowded real answers out
+export const skip = (name) => name.startsWith(".") || name.startsWith("jt-") || SKIP.has(name);
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
-    if (name.startsWith(".") || SKIP.has(name)) continue;
+    if (skip(name)) continue;
     const p = join(dir, name);
     const s = lstatSync(p); // lstat: rename symlinks (surf, bookrank) and the LaCie would double or hang the walk
     if (s.isSymbolicLink()) continue;
@@ -45,13 +47,13 @@ export function chunk(text, max = MAX) {
   return out;
 }
 
-function collect() {
+export function collect() {
   const files = [];
   for (const root of ROOTS) {
     try {
       for (const f of walk(root)) {
-        // from ~/Documents/Code take only these standard docs; the wiki root takes everything
-        if (root === CODE && !/\/(roadmap|CLAUDE|README|WHITEPAPER|FAQ|TROUBLESHOOTING)\.md$/i.test(f)) continue;
+        // from ~/Documents/Code take only these standard docs and the journal's entries; the wiki root takes everything
+        if (root === CODE && !f.startsWith(join(CODE, "journal/_posts/")) && !/\/(roadmap|CLAUDE|README|WHITEPAPER|FAQ|TROUBLESHOOTING)\.md$/i.test(f)) continue;
         files.push(f);
       }
     } catch {}
@@ -63,7 +65,9 @@ function collect() {
     try { body = readFileSync(f, "utf8"); } catch { continue; } // ponytail: a file moved mid-run (another session tidying) is skipped, not fatal
     for (const text of chunk(body)) {
       if (text.trim().length < 40) continue;
-      chunks.push({ id: createHash("sha1").update(src + text).digest("hex"), text, source: src });
+      // The path goes in the text: a roadmap line rarely names its own project, so "comfrey" only matches via comfrey/roadmap.md
+      const body = `${src.replace(/^.*\/Code\//, "")}\n${text}`;
+      chunks.push({ id: createHash("sha1").update(src + body).digest("hex"), text: body, source: src });
     }
   }
   return chunks;

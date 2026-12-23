@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brain</title>
+<meta name="description" content="Everything I've written down, one dot per passage.">
+<link rel="preload" href="/fonts/TreeSansDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--t17)/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.025em;margin:0;text-wrap:balance}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:var(--r8)}
+header{padding:var(--s32) var(--s32) 0;display:flex;flex-wrap:wrap;gap:var(--s16) var(--s48);justify-content:space-between;align-items:end}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.02}
+header p{margin:var(--s8) 0 0;color:var(--sub);max-width:46ch}
+.key{display:flex;flex-wrap:wrap;gap:var(--s8) var(--s16);margin:0;padding:0;list-style:none;font-size:var(--t13);color:var(--sub)}
+.key li{display:flex;align-items:center;gap:6px}
+.key i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.key .p{background:none;border:1.5px solid var(--private)}
+#field{position:relative;margin:var(--s16) 0 0}
+canvas{display:block;width:100%;cursor:default}
+canvas.hot{cursor:pointer}
+#core{position:absolute;transform:translate(-50%,-50%);text-align:center;font-size:var(--t13);line-height:1.3;color:var(--sub);pointer-events:none}
+#core b{display:block;font:700 var(--t22)/1.1 var(--display);letter-spacing:-.02em;color:var(--fg);font-variant-numeric:tabular-nums}
+#tip{position:absolute;pointer-events:none;background:var(--fg);color:var(--bg);padding:var(--s8) var(--s12);border-radius:var(--r8);font-size:var(--t13);line-height:1.35;max-width:260px;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}#tip b{display:block;font-size:var(--t15);font-weight:600}
+main{max-width:1160px;margin:0 auto;padding:var(--s48) var(--s32) var(--s96)}
+h2{font-size:var(--t28)}
+#list{list-style:none;margin:var(--s16) 0 0;padding:0;columns:2;column-gap:var(--s48)}
+#list li{break-inside:avoid;border-top:1px solid var(--rule)}
+#list button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:1fr auto;column-gap:var(--s16);padding:var(--s12) 0;cursor:pointer}
+#list button:hover .n{color:var(--accent)}
+#list button:focus-visible{outline:3px solid var(--accent);outline-offset:-1px;border-radius:var(--r8)}
+.n{font-weight:600}.c{color:var(--sub);font-variant-numeric:tabular-nums}
+.a{grid-column:1/-1;color:var(--sub);font-size:var(--t15);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:min(440px,100vw);max-width:none;background:var(--card);color:var(--fg);overflow:auto}
+dialog::backdrop{background:rgb(0 0 0/.35)}
+.in{padding:var(--s24) var(--s24) var(--s48)}
+.in>button{font:500 var(--t15)/1 var(--sans);color:var(--fg);background:none;border:1px solid var(--rule);border-radius:99px;height:40px;padding:0 var(--s16);float:right;cursor:pointer}
+.in h2{padding-right:96px;overflow-wrap:anywhere}
+.in p{color:var(--sub);margin:var(--s12) 0}
+.go{display:flex;gap:var(--s16);font-weight:500}.go:empty{display:none}
+#docs{list-style:none;margin:var(--s24) 0 0;padding:0}
+#docs li{border-top:1px solid var(--rule);padding:var(--s12) 0;font-size:var(--t15)}
+#docs a{color:inherit;text-decoration:none;font-weight:500;overflow-wrap:anywhere}#docs a:hover{color:var(--accent);text-decoration:underline}
+#docs small{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:var(--t13)}
+#docs i{width:8px;height:8px;border-radius:50%}
+@media(max-width:720px){header,main{padding-left:20px;padding-right:20px}header{padding-top:var(--s24)}#list{columns:1}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<header>
+  <div><h1>Brain</h1><p id="lead">Everything I've written down, one dot per passage.</p></div>
+  <ul class="key" aria-label="Colour key: when a note was last touched">
+    <li><i style="--c:var(--heat-3)"></i>This week</li><li><i style="--c:var(--heat-2)"></i>This month</li>
+    <li><i style="--c:var(--heat-1)"></i>Last two months</li><li><i style="--c:var(--heat-0)"></i>Older</li>
+    <li><i class="p"></i>Private</li>
+  </ul>
+</header>
+<div id="field"><canvas role="img" aria-label="Every passage in Brain as a dot, grouped by project. The same projects are listed below."></canvas><div id="core"></div><div id="tip"></div></div>
+<main><h2>What's in here</h2><ul id="list"></ul></main>
+<dialog aria-labelledby="dn"><div class="in"><button autofocus>Close</button><h2 id="dn"></h2><p id="da"></p><div class="go"></div><ul id="docs"></ul></div></dialog>
+<script>
+const $=s=>document.querySelector(s),cv=$('canvas'),cx=cv.getContext('2d'),field=$('#field'),tip=$('#tip'),dlg=$('dialog');
+const num=n=>n.toLocaleString('en-CA'),many=(n,w)=>`${num(n)} ${w}${n===1?'':'s'}`;
+const make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const link=(href,text)=>{const a=make('a','',text);a.href=/^https:/.test(href)?href:'#';return a};
+const GOLD=Math.PI*(3-Math.sqrt(5)),still=matchMedia('(prefers-reduced-motion:reduce)');
+let data,groups=[],hole=0,hot=null,c=5,W=0,H=0,t0=0;
+
+const heat=d=>{const n=(Date.parse(data.built)-Date.parse(d))/864e5;return n<=7?3:n<=31?2:n<=62?1:0};
+// a sunflower: dot i sits at the golden angle, so any count fills an even disc
+const seed=(i,s)=>{const r=s*Math.sqrt(i+.5),a=i*GOLD;return[r*Math.cos(a),r*Math.sin(a)]};
+
+// Biggest first, each at the nearest free spot to the private core. Shrink the dots until it all fits.
+function layout(){
+  W=field.clientWidth;const narrow=W<720;
+  const room=narrow?1e9:Math.max(540,innerHeight-field.offsetTop-24),wide=narrow?1:Math.min(1.9,W/room);
+  cx.font='500 12px "Tree Sans",system-ui,sans-serif';
+  for(c=narrow?4.2:7;c>=2.4;c-=.2){
+    const skip=(48/c)**2,R0=c*Math.sqrt(data.hidden.passages+skip)+c*2.5,put=[];
+    let ok=true,top=-R0,bot=R0;hole=skip;
+    for(const g of groups){
+      g.r=c*Math.sqrt(g.passages)+c;g.lab=g.passages>=(narrow?26:12)?cx.measureText(g.name).width/2+3:0;
+      const bw=Math.max(g.r,g.lab),h=g.lab?17:0;let hit=false;
+      for(let k=0;k<9000&&!hit;k++){
+        const r=R0+g.r+k*.09,a=k*GOLD,x=r*Math.cos(a)*(1+(wide-1)*Math.min(1,(r-R0)/(R0*.8))),y=r*Math.sin(a);
+        if(Math.abs(x)+bw>W/2-12||y-g.r<-room/2+4||y+g.r+h>room/2-4)continue;
+        // the label is a box under the disc; keep it off the core and off every other disc and label
+        const far=Math.max(0,Math.abs(x)-g.lab),low=y+g.r+h;
+        if(Math.hypot(x,y)<R0+g.r+c||(h&&y<0&&Math.hypot(far,low)<R0+3))continue;
+        hit=put.every(p=>Math.hypot(x-p.x,y-p.y)>=g.r+p.r+c*1.6
+          &&(Math.abs(x-p.x)>=bw+Math.max(p.r,p.lab)+5||y-g.r>=p.y+p.r+(p.lab?17:0)+2||low+2<=p.y-p.r||(!h&&!p.lab)));
+        if(hit){g.x=x;g.y=y;put.push(g);top=Math.min(top,y-g.r);bot=Math.max(bot,low)}
+      }
+      if(!hit){ok=false;break}
+    }
+    if(ok){H=Math.ceil(bot-top+24);const ox=W/2,oy=12-top;groups.forEach(g=>{g.px=ox+g.x;g.py=oy+g.y});groups.core={px:ox,py:oy,r:R0};break}
+  }
+  const d=devicePixelRatio||1;cv.width=W*d;cv.height=H*d;cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0);
+  Object.assign($('#core').style,{left:groups.core.px+'px',top:groups.core.py+'px'});
+}
+
+function draw(now){
+  const css=getComputedStyle(document.documentElement),v=n=>css.getPropertyValue(n).trim(),ramp=[0,1,2,3].map(i=>v('--heat-'+i)),core=groups.core;
+  const age=still.matches?1e9:now-t0,grow=(x,y)=>{const k=Math.min(1,Math.max(0,(age-Math.hypot(x-core.px,y-core.py)*1.1)/420));return 1-(1-k)**3};
+  cx.clearRect(0,0,W,H);
+  cx.strokeStyle=v('--private');cx.lineWidth=Math.max(1,c*.22);cx.globalAlpha=hot?.35:1;cx.beginPath();
+  for(let i=0;i<data.hidden.passages;i++){const[x,y]=seed(i+hole,c),r=c*.56*grow(core.px+x,core.py+y);if(r>.2){cx.moveTo(core.px+x+r,core.py+y);cx.arc(core.px+x,core.py+y,r,0,7)}}
+  cx.stroke();
+  cx.textAlign='center';cx.textBaseline='top';cx.font='500 12px "Tree Sans",system-ui,sans-serif';
+  for(const g of groups){
+    cx.globalAlpha=hot&&hot!==g?.18:1;const k=grow(g.px,g.py);let i=0;
+    for(const d of g.docs){cx.fillStyle=ramp[d.heat];cx.beginPath();for(let n=0;n<d.passages;n++,i++){const[x,y]=seed(i,c),r=c*.74*k;cx.moveTo(g.px+x+r,g.py+y);cx.arc(g.px+x,g.py+y,r,0,7)}cx.fill()}
+    if(g.lab){cx.globalAlpha*=k;cx.fillStyle=v('--fg');cx.fillText(g.name,g.px,g.py+g.r+2)}
+  }
+  cx.globalAlpha=1;
+  if(age<1600)requestAnimationFrame(draw);
+}
+const paint=()=>draw(performance.now());
+
+function open(g){
+  $('#dn').textContent=g.name;$('#da').textContent=g.about||'';$('#da').hidden=!g.about;
+  const go=$('.go');go.replaceChildren();if(g.site)go.append(link(g.site,'Open the site'));
+  $('#docs').replaceChildren(...g.docs.map(d=>{const li=make('li'),s=make('small'),i=make('i');i.style.background=`var(--heat-${d.heat})`;s.append(i,`${many(d.passages,'passage')}, ${new Date(d.date+'T12:00').toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'})}`);li.append(link(d.url,d.path),s);return li}));
+  dlg.showModal();dlg.scrollTop=0;
+}
+dlg.onclick=e=>{if(e.target===dlg||e.target.matches('.in>button'))dlg.close()};
+
+const under=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,m=14;for(const g of groups){const d=Math.hypot(x-g.px,y-g.py)-g.r;if(d<m){m=d;best=g}}return best};
+cv.onpointermove=e=>{
+  const g=under(e);if(g===hot)return;hot=g;cv.classList.toggle('hot',!!g);tip.classList.toggle('on',!!g);
+  if(g){tip.replaceChildren(make('b','',g.name),`${many(g.passages,'passage')} in ${many(g.docs.length,'file')}`);
+    const w=tip.offsetWidth,h=tip.offsetHeight,y=g.py-g.r-h-8;tip.style.left=Math.min(W-w-8,Math.max(8,g.px-w/2))+'px';tip.style.top=(y<0?g.py+g.r+24:y)+'px'}
+  paint();
+};
+cv.onpointerleave=()=>{hot=null;tip.classList.remove('on');paint()};
+cv.onclick=e=>{const g=under(e);if(g)open(g)};
+
+(async()=>{
+  try{const r=await fetch('/atlas.json');if(!r.ok)throw 0;data=await r.json()}catch{$('#lead').textContent="Couldn't load the notes. Reload to try again.";return}
+  groups=data.projects;for(const g of groups){for(const d of g.docs)d.heat=heat(d.date);g.docs.sort((a,b)=>b.date.localeCompare(a.date))}
+  const all=groups.reduce((n,g)=>n+g.passages,0)+data.hidden.passages,files=groups.reduce((n,g)=>n+g.docs.length,0)+data.hidden.docs;
+  $('#lead').textContent=`Everything I've written down, one dot per passage. ${num(all)} passages from ${num(files)} files, as of ${new Date(data.built+'T12:00').toLocaleDateString('en-CA',{month:'long',day:'numeric'})}.`;
+  $('#core').append(make('b','',num(data.hidden.passages)),'private');
+  $('#list').append(...groups.map(g=>{const li=make('li'),b=make('button');b.append(make('span','n',g.name),make('span','c',num(g.passages)),make('span','a',g.about||many(g.docs.length,'file')));b.onclick=()=>open(g);li.append(b);return li}));
+  await document.fonts.ready;layout();t0=performance.now();draw(t0);
+  let was=W;addEventListener('resize',()=>{if(field.clientWidth!==was||W>=720){was=field.clientWidth;layout();paint()}});
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',paint);
+})();
+</script>
+</body>
+</html>

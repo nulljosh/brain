@@ -1,8 +1,21 @@
 # brain
 
-RAG over my own notes. A Cloudflare Worker with a bearer-gated `/api` and `/mcp`, no UI. Live at brain.heyitsmejosh.com and registered as a user-scope MCP server in Claude Code.
+My notes, and search over them. A Cloudflare Worker with an open page at brain.jaybulb.com and a bearer-gated `/api` and `/mcp`. Can be added to Claude Code as an MCP server, see the README.
 
-- `src/index.ts` routes and auth gate, `src/tools.ts` search and ask, `src/mcp.ts` tool schema, `src/page.ts` the one static page
+- `src/index.ts` routes and auth gate, `src/tools.ts` search and ask, `src/mcp.ts` tool schema
+- `public/index.html` is the page: one dot per passage, grouped by project, coloured by how recently the file changed. No token, no input
+- `atlas.mjs` writes `public/atlas.json` for it. It fails closed: a file is named only if it is on `origin/main` of a public repo, the rest is one number. Never loosen that
+- `ingest.mjs` indexes the vault, the journal's `_posts` and each repo's standard docs. It puts the file path in each passage and skips `jt-*`
+- `public/tokens.css` is the only place colour, type and space are set. `brand/BRAND.md` has the rules
 - Vectorize holds note chunks, Workers AI does embeddings and the answer. No model is trained; the notes stay the truth
-- Deploy: `env -u CLOUDFLARE_API_TOKEN npx wrangler deploy`. Tests: `node --test test.mjs`
+- A change to the page or its data is live only after a deploy: `env -u CLOUDFLARE_API_TOKEN npx wrangler deploy`. Tests: `node --test test.mjs`
 - The bearer token is a Worker secret. Never commit it
+
+## Notes (merged in from the old notes repo, 2026-12-23)
+
+- `notes/`: plain markdown. `notes/master.md` is the current state (projects, Ship Now). Edit in place, never stack "Updated" lines
+- `scripts/sync.sh`: `notes/` -> Obsidian vault -> search index, one way. `/save` runs it
+- `scripts/sync-reminders.sh`: Apple Reminders -> `notes/reminders.md` (local only)
+- `public/graph/build.py` regenerates the public memory graph with private details stripped
+- This repo is public: no money figures, family, health, legal, addresses, phone numbers or other people's details. `notes/reminders.md`, `attachments/` and `re/` stay local (gitignored)
+- No frontmatter, no emojis, bullets over paragraphs. TODOs as `- [ ]`; prune done items

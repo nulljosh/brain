@@ -3,7 +3,6 @@
 
 import { callTool, ingest, ToolError, TOOL_NAMES, type Chunk, type Env } from "./tools";
 import { CORS, mcp } from "./mcp";
-import { PAGE } from "./page";
 
 const ENDPOINTS = {
   "GET  /api/search?q=&limit=": "Matching passages from the notes, verbatim, with sources.",
@@ -11,6 +10,8 @@ const ENDPOINTS = {
   "POST /api/ingest": "Re-index. Body: { chunks: [{ id, text, source }], delete?: [id] }.",
   "POST /mcp": "Model Context Protocol, JSON-RPC. Same tools.",
 };
+
+const OPEN = /^\/(atlas\.json|tokens\.css|favicon\.svg|favicon-32\.png|apple-touch-icon\.png|fonts\/[\w-]+\.woff2)$/;
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body, null, 2), {
@@ -33,10 +34,9 @@ async function handle(req: Request, env: Env): Promise<Response> {
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
 
-  // The page itself is public; it holds no note content and asks the browser for the token.
-  if (path === "/" && req.method === "GET" && (req.headers.get("accept") ?? "").includes("text/html")) {
-    return new Response(PAGE, { headers: { "content-type": "text/html; charset=utf-8" } });
-  }
+  // The page and its files are public. atlas.json names only what is already on GitHub (see atlas.mjs).
+  const isPage = path === "/" && (req.headers.get("accept") ?? "").includes("text/html");
+  if (req.method === "GET" && (isPage || OPEN.test(path))) return env.ASSETS.fetch(req);
 
   // The memory graph is a static, pre-scrubbed render (see public/graph/build.py). Public by design.
   if (path === "/graph" || path.startsWith("/graph/")) {

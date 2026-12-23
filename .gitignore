@@ -2,3 +2,9 @@
 .DS_Store
 .ingest-manifest.json
 .wrangler/
+
+# Kept local, never public
+attachments/
+re/
+notes/reminders.md
+notes/.obsidian/

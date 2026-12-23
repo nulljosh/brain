@@ -1,0 +1,27 @@
+/* Brain design tokens. The one place colour, type, space and shape are written down.
+   Scale and ladder follow Joshua Tree (docs/brand/tokens.css there); the coral and the heat ramp are Brain's own. */
+@font-face { font-family: "Tree Sans"; src: url(/fonts/TreeSans-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Tree Sans"; src: url(/fonts/TreeSans-Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Tree Sans"; src: url(/fonts/TreeSans-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Tree Sans Display"; src: url(/fonts/TreeSansDisplay-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff; --card: #f7f5f5; --fg: #1c1718; --sub: #6d6466; --rule: #e9e4e4;
+  --accent: #c22a3d;
+  /* heat: how recently a note was touched, oldest first. One hue, checked in both modes. */
+  --heat-0: #f39c94; --heat-1: #ea6460; --heat-2: #cf2f42; --heat-3: #7d1024;
+  --private: #c9c2c3;
+  --sans: "Tree Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display: "Tree Sans Display", var(--sans);
+  --t13: 13px; --t15: 15px; --t17: 17px; --t22: 22px; --t28: 28px;
+  --s4: 4px; --s8: 8px; --s12: 12px; --s16: 16px; --s24: 24px; --s32: 32px; --s48: 48px; --s96: 96px;
+  --r8: 8px; --r18: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e0c0c; --card: #1a1617; --fg: #f6f0f0; --sub: #a89c9e; --rule: #2e2728;
+    --accent: #ff8d80;
+    --heat-0: #8a2636; --heat-1: #d23f4e; --heat-2: #f98a7d; --heat-3: #ffd9d2;
+    --private: #4a4244;
+  }
+}

@@ -2,7 +2,7 @@
 
 Brain answers questions about your own notes. It reads everything you have written across your wiki and your projects, including roadmaps and readme files, and keeps a searchable copy. Ask it something in plain English and it finds the passages that actually relate to the question by meaning rather than by matching words, then either hands them back or writes the answer for you.
 
-It is one small program on Cloudflare, locked behind a key, at `brain.heyitsmejosh.com`. There is no website to visit. It exists to be asked things by Claude Code and by other software.
+It is one small program on Cloudflare, at `brain.jaybulb.com`. The page there is an open map of what it holds, which names only files already public on GitHub. Search is locked behind a key and exists to be asked things by Claude Code and by other software.
 
 ## How it runs
 
@@ -10,7 +10,7 @@ On the Mac, `ingest.mjs` walks the Obsidian wiki and Code directory, chunks all 
 
 | File | What it owns |
 |---|---|
-| `src/index.ts` | HTTP router. Handles `/` (discovery), `/graph` (static graph assets), `/api/search`, `/api/ask`, `/api/ingest`, `/mcp`. Auth gates everything except the graph with a bearer token. Routes to tools.ts for all logic. |
+| `src/index.ts` | HTTP router. Handles `/` (the open map, from `public/`), `/graph` (static graph assets), `/api/search`, `/api/ask`, `/api/ingest`, `/mcp`. Auth gates everything except the map and the graph with a bearer token. Routes to tools.ts for all logic. |
 | `src/tools.ts` | Shared tool logic called by both REST and MCP. Two tools: `search_notes` (embeds query, runs Vectorize KNN, returns passages + scores + sources) and `ask_notes` (runs search, concatenates top passages as context, calls Workers AI chat model to synthesize an answer). |
 | `src/mcp.ts` | Stateless JSON-RPC dispatcher implementing Model Context Protocol. Handles initialize, ping, tools/list, and tools/call. Returns tool results in MCP format. Same tools as REST; transport never diverges. |
 | `src/page.ts` | Static HTML landing page explaining the service. Public by design; holds no note content. |
