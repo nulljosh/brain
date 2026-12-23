@@ -51,7 +51,12 @@ struct ContentView: View {
         }
         .navigationTitle("Brain")
         .navigationSubtitle(store.problem ?? "\(store.atlas.projects.reduce(0) { $0 + $1.passages }.formatted()) passages in \(store.atlas.projects.count) projects")
-        .task { await store.refresh() }
+        .task {
+            await store.refresh()
+            #if DEBUG
+            await SelfShot.run(store)
+            #endif
+        }
     }
 }
 

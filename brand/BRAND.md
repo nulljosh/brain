@@ -3,7 +3,7 @@
 One memory with every project gathered round it.
 
 ## The mark
-A white ring with eight uneven dots around it, on a coral tile. No text, no outline.
+A white ring with eight uneven dots around it in the five project colours, on a near-black tile. No text, no outline.
 
 - `../Brain.icon` is the source (Icon Composer), light and dark.
 - `../icon.svg` is the flat copy. `icon-1024.png` is the App Store size, no alpha. `mark.svg` is the glyph alone, in `currentColor`.
@@ -18,14 +18,15 @@ A white ring with eight uneven dots around it, on a coral tile. No text, no outl
 | Card | `#f7f5f5` | `#1a1617` |
 | Text | `#1c1718` | `#f6f0f0` |
 | Quiet text | `#6d6466` | `#a89c9e` |
-| Accent: links, focus | `#c22a3d` | `#ff8d80` |
+| Links, focus | `#1c1718` | `#f6f0f0` |
+| Icon tile, top to bottom | `#2b2527` | `#0e0c0c` |
 | Apps | `#257de0` | `#338ced` |
 | Games | `#f47230` | `#e76624` |
 | Tools | `#00b894` | `#00a888` |
 | Science and AI | `#f2a600` | `#d28e05` |
 | Writing | `#ee7fac` | `#e24d8b` |
 
-The five kinds are for projects only, never for buttons or text. Colour is never the only sign: every cluster is named and the list is sorted by kind. Age is a fade of the same colour, four steps. Coral is for links and focus.
+The five kinds are for projects only, never for buttons or text. Colour is never the only sign: every cluster is named and the list is sorted by kind. Age is a fade of the same colour, four steps. The interface has no colour of its own: links are ink with an underline, so the projects are the only colour on the page.
 
 ## Type
 Tree Sans, borrowed from Joshua Tree. Tree Sans Display bold for headings, set tight at -0.025em. Regular, medium and semibold for the rest. Sizes: 13, 15, 17, 22, 28, and up to 64 for the title. The licence is in `../public/fonts/OFL.txt`.

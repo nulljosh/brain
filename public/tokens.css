@@ -1,5 +1,5 @@
 /* Brain design tokens. The one place colour, type, space and shape are written down.
-   Scale and ladder follow Joshua Tree (docs/brand/tokens.css there); the coral and the five kinds are Brain's own. */
+   Scale and ladder follow Joshua Tree (docs/brand/tokens.css there); the five kinds are Brain's own. The interface itself is ink on paper, so they are the only colour. */
 @font-face { font-family: "Tree Sans"; src: url(/fonts/TreeSans-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Tree Sans"; src: url(/fonts/TreeSans-Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Tree Sans"; src: url(/fonts/TreeSans-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
@@ -7,7 +7,7 @@
 :root {
   color-scheme: light dark;
   --bg: #ffffff; --card: #f7f5f5; --fg: #1c1718; --sub: #6d6466; --rule: #e9e4e4;
-  --accent: #c22a3d;
+  --accent: #1c1718;
   /* kinds: what a project is. Names and grouping always say it too, never colour alone. */
   --apps: #257de0; --games: #f47230; --tools: #00b894; --science: #f2a600; --writing: #ee7fac;
   --sans: "Tree Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -19,7 +19,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #0e0c0c; --card: #1a1617; --fg: #f6f0f0; --sub: #a89c9e; --rule: #2e2728;
-    --accent: #ff8d80;
+    --accent: #f6f0f0;
     --apps: #338ced; --games: #e76624; --tools: #00a888; --science: #d28e05; --writing: #e24d8b;
   }
 }

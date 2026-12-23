@@ -8,6 +8,20 @@ Live: **https://brain.jaybulb.com**
 
 <img src="screenshots/map.png" width="720" alt="The map: every project as a cluster of dots, coloured by kind">
 
+## How it works
+[<img src="screenshots/how-it-works.jpg" width="720" alt="Watch the 36 second video: a question about Comfrey, the four files it found, and the answer">](docs/how-it-works.mp4)
+
+A 36 second video with real results.
+
+1. **These are my notes.** Every dot is about a paragraph.
+2. **An AI has never read them.** Ask it "What is next for Comfrey?" and it can only guess.
+3. **So Brain looks first.** It finds the paragraphs closest in meaning to the question.
+4. **Then the AI reads those and answers.** That's retrieval-augmented generation, or RAG. An open-book exam.
+5. **It works.** Asked what's next for 66 projects, it put the right one first 57 times and in the top six every time.
+6. **It shows how projects connect.** Two are linked when a search for one brings back the other.
+
+The big fix was small: each paragraph now carries its file's path. A roadmap line rarely names its own project, so before that, the Comfrey question found nothing about Comfrey. Anthropic calls the idea [contextual retrieval](https://www.anthropic.com/engineering/contextual-retrieval) and measured 35% fewer failed lookups from it.
+
 ## Features
 - **The map.** Each dot is about a paragraph, each cluster is a project, and the colour says what kind. Faded dots are older. Point at a project to see which ones it's closest to, click it for its files.
 - **Search.** Finds the right passage by meaning, not just by word.
