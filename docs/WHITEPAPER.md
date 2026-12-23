@@ -18,7 +18,7 @@ person clicking around.
 
 ## Ingest
 
-`ingest.mjs` runs on the Mac. It walks the sources, splits each file into
+`scripts/ingest.mjs` runs on the Mac. It walks the sources, splits each file into
 1500-character chunks, and POSTs them to `/api/ingest` in batches of 50. Each
 chunk id is a content hash, so re-running after edits only re-embeds what
 changed and never duplicates, which matters because notes get re-ingested
@@ -61,7 +61,7 @@ session can query it without re-authenticating each time.
 
 ## Tests
 
-`node test.mjs` checks the chunker: boundaries, idempotent ids, no empty
+`node scripts/test.mjs` checks the chunker: boundaries, idempotent ids, no empty
 chunks.
 
 ## License

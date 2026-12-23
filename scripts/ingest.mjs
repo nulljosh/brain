@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Walks the Obsidian wiki + every roadmap.md, chunks, POSTs to /ingest.
-// usage: BRAIN_TOKEN=... node ingest.mjs [--dry]
+// usage: BRAIN_TOKEN=... node scripts/ingest.mjs [--dry]
 import { readFileSync, readdirSync, lstatSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { homedir } from "node:os";
@@ -75,7 +75,7 @@ export function collect() {
 
 // Last run's chunk ids. An edited paragraph gets a new id, so without this the old
 // passage would stay in the index forever and every run would re-embed everything.
-const MANIFEST = new URL("./.ingest-manifest.json", import.meta.url);
+const MANIFEST = new URL("../.ingest-manifest.json", import.meta.url);
 
 async function post(body) {
   const r = await fetch(`${URL_BASE}/ingest`, {

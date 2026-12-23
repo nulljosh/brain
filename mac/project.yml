@@ -12,7 +12,7 @@ targets:
     platform: macOS
     sources:
       - Sources
-      - path: ../Brain.icon
+      - path: Brain.icon
       - path: ../public/atlas.json
         buildPhase: resources
     settings:

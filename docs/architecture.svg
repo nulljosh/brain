@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-label="Brain architecture: notes are split into passages on the Mac, indexed on Cloudflare, and used by the map, the Mac app and Claude Code">
+<style>
+.bg{fill:#fff}.b{fill:#f7f5f5;stroke:#e9e4e4}.t{font:600 16px -apple-system,Helvetica,Arial,sans-serif;fill:#1c1718}.s{font:400 13px -apple-system,Helvetica,Arial,sans-serif;fill:#6d6466}.h{font:600 14px -apple-system,Helvetica,Arial,sans-serif;fill:#1c1718}.a{fill:none;stroke:#8d8486;stroke-width:1.5}.m{fill:#8d8486}
+@media(prefers-color-scheme:dark){.bg{fill:#0e0c0c}.b{fill:#1a1617;stroke:#2e2728}.t,.h{fill:#f6f0f0}.s{fill:#a89c9e}}
+</style>
+<defs><marker id="h" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8Z" class="m"/></marker></defs>
+<rect class="bg" width="960" height="500" rx="20"/>
+<circle cx="29" cy="29" r="5" fill="#ee7fac"/><text x="42" y="34" class="h">What it reads</text>
+<circle cx="357" cy="29" r="5" fill="#00b894"/><text x="370" y="34" class="h">On the Mac</text>
+<circle cx="685" cy="29" r="5" fill="#257de0"/><text x="698" y="34" class="h">On Cloudflare</text>
+<rect x="24" y="54" width="240" height="68" rx="14" class="b n"/><text x="42" y="84" class="t">Obsidian vault</text><text x="42" y="105" class="s">private wiki</text>
+<rect x="24" y="136" width="240" height="68" rx="14" class="b n"/><text x="42" y="166" class="t">Journal</text><text x="42" y="187" class="s">every entry</text>
+<rect x="24" y="218" width="240" height="68" rx="14" class="b n"/><text x="42" y="248" class="t">Repo docs</text><text x="42" y="269" class="s">README, roadmap, more</text>
+<rect x="24" y="300" width="240" height="68" rx="14" class="b n"/><text x="42" y="330" class="t">notes/</text><text x="42" y="351" class="s">public notes</text>
+<rect x="352" y="95" width="256" height="68" rx="14" class="b n"/><text x="370" y="125" class="t">scripts/ingest.mjs</text><text x="370" y="146" class="s">splits files into passages</text>
+<rect x="352" y="259" width="256" height="68" rx="14" class="b n"/><text x="370" y="289" class="t">scripts/atlas.mjs</text><text x="370" y="310" class="s">keeps only public files</text>
+<rect x="680" y="54" width="256" height="68" rx="14" class="b n"/><text x="698" y="84" class="t">Vectorize</text><text x="698" y="105" class="s">one entry per passage</text>
+<rect x="680" y="157" width="256" height="68" rx="14" class="b n"/><text x="698" y="187" class="t">Workers AI</text><text x="698" y="208" class="s">meaning in, answers out</text>
+<rect x="680" y="259" width="256" height="68" rx="14" class="b n"/><text x="698" y="289" class="t">The Worker</text><text x="698" y="310" class="s">src/index.ts, routes and token</text>
+<path d="M264 88H300M264 170H300M264 252H300M264 334H300M300 88V334" class="a"/>
+<path d="M300 129H346" class="a" marker-end="url(#h)"/>
+<path d="M300 293H346" class="a" marker-end="url(#h)"/>
+<path d="M608 129H640V88H674" class="a" marker-end="url(#h)"/>
+<path d="M608 293H674" class="a" marker-end="url(#h)"/>
+<path d="M780 259V231" class="a" marker-end="url(#h)"/>
+<path d="M860 259V240H948V88H942" class="a" marker-end="url(#h)"/>
+<circle cx="357" cy="387" r="5" fill="#f2a600"/><text x="370" y="392" class="h">Who uses it</text>
+<rect x="352" y="412" width="180" height="68" rx="14" class="b n"/><text x="370" y="442" class="t">The map</text><text x="370" y="463" class="s">open to anyone</text>
+<rect x="554" y="412" width="180" height="68" rx="14" class="b n"/><text x="572" y="442" class="t">Mac app</text><text x="572" y="463" class="s">same map, native</text>
+<rect x="756" y="412" width="180" height="68" rx="14" class="b n"/><text x="774" y="442" class="t">Claude Code</text><text x="774" y="463" class="s">MCP, needs the token</text>
+<path d="M740 327V368H442V406" class="a" marker-end="url(#h)"/>
+<path d="M740 368H644V406" class="a" marker-end="url(#h)"/>
+<path d="M846 327V406" class="a" marker-end="url(#h)"/>
+</svg>

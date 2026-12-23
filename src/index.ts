@@ -34,16 +34,9 @@ async function handle(req: Request, env: Env): Promise<Response> {
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, "") || "/";
 
-  // The page and its files are public. atlas.json names only what is already on GitHub (see atlas.mjs).
+  // The page and its files are public. atlas.json names only what is already on GitHub (see scripts/atlas.mjs).
   const isPage = path === "/" && (req.headers.get("accept") ?? "").includes("text/html");
   if (req.method === "GET" && (isPage || OPEN.test(path))) return env.ASSETS.fetch(req);
-
-  // The memory graph is a static, pre-scrubbed render (see public/graph/build.py). Public by design.
-  if (path === "/graph" || path.startsWith("/graph/")) {
-    const assetUrl = new URL(req.url);
-    assetUrl.pathname = path === "/graph" ? "/graph/index.html" : path;
-    return env.ASSETS.fetch(new Request(assetUrl, req));
-  }
 
   // These are Joshua's private notes, so every surface is gated — including the discovery
   // route, which would otherwise advertise the index to anyone who found the subdomain.

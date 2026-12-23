@@ -5,7 +5,7 @@ One memory with every project gathered round it.
 ## The mark
 A white ring with eight uneven dots around it in the five project colours, on a near-black tile. No text, no outline.
 
-- `../Brain.icon` is the source (Icon Composer), light and dark.
+- `../mac/Brain.icon` is the source (Icon Composer), light and dark.
 - `../icon.svg` is the flat copy. `icon-1024.png` is the App Store size, no alpha. `mark.svg` is the glyph alone, in `currentColor`.
 - Keep clear space as wide as the ring's stroke. Smallest size 16 px.
 

@@ -2,7 +2,7 @@
 // Writes public/atlas.json, the data behind the open page at brain.jaybulb.com.
 // The index holds private notes, so this fails closed: a file is named only when it is already on
 // GitHub in a public repo. Everything else is left out, and only the terminal hears how much.
-// usage: node atlas.mjs   (needs gh signed in)
+// usage: node scripts/atlas.mjs   (needs gh signed in)
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
@@ -96,7 +96,7 @@ async function main() {
   about.notes = { about: "My notes in plain markdown, kept in the brain repo." };
   const out = { built: new Date().toISOString().slice(0, 10), ...build([...counts].map(([source, passages]) => ({ source, passages })), locate, about) };
   await connect(out.projects, locate);
-  writeFileSync(new URL("./public/atlas.json", import.meta.url), JSON.stringify(out));
+  writeFileSync(new URL("../public/atlas.json", import.meta.url), JSON.stringify(out));
   const open = out.projects.reduce((n, p) => n + p.passages, 0);
   console.log(`${open} public passages in ${out.projects.length} projects, ${[...counts.values()].reduce((a, b) => a + b, 0) - open} private ones left out`);
 }
