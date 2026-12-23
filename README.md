@@ -66,8 +66,9 @@ env -u CLOUDFLARE_API_TOKEN npx wrangler deploy     # put the new map live
 node scripts/test.mjs
 ```
 
-Add it to Claude Code. `BRAIN_TOKEN` is in `.env.local`.
+Add it to Claude Code, from this folder. `BRAIN_TOKEN` is in `.env.local`, which is not in git, so copy that file to a new Mac first.
 ```bash
+. ./.env.local
 claude mcp add --scope user --transport http brain https://brain.jaybulb.com/mcp \
   --header "authorization: Bearer $BRAIN_TOKEN"
 ```
