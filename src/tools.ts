@@ -3,6 +3,8 @@
 
 const EMBED = "@cf/baai/bge-base-en-v1.5";
 const CHAT = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+const RERANK = "@cf/baai/bge-reranker-base";
+const POOL = 20; // passages to reorder; also the highest limit a search can ask for
 
 const SYSTEM = `You are Joshua's second brain. You know his projects, roadmaps and notes.
 Answer only from the CONTEXT below. If it isn't there, say you don't know.
@@ -41,13 +43,43 @@ export const TOOLS = [
 
 export const TOOL_NAMES = TOOLS.map((t) => t.name);
 
+const words = (s: string): string[] => s.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+
+// Indexes of the texts that share a word with the query, best first. A word few texts have counts for more.
+function byKeyword(query: string, texts: string[]) {
+  const sets = texts.map((t) => new Set(words(t)));
+  const scores = texts.map(() => 0);
+  for (const term of new Set(words(query))) {
+    const found = sets.flatMap((s, i) => (s.has(term) ? [i] : []));
+    for (const i of found) scores[i] += Math.log(texts.length / found.length);
+  }
+  return scores.flatMap((s, i) => (s > 0 ? [i] : [])).sort((a, b) => scores[b] - scores[a]);
+}
+
+// Reciprocal rank fusion: the three orders score on different scales, so only the places are added up.
+function fuse(count: number, orders: number[][]) {
+  const total = Array.from({ length: count }, () => 0);
+  for (const order of orders) order.forEach((i, place) => (total[i] += 1 / (60 + place)));
+  return total.map((_, i) => i).sort((a, b) => total[b] - total[a]);
+}
+
 async function retrieve(env: Env, query: string, limit: number) {
   const { data } = await env.AI.run(EMBED, { text: [query] });
-  const hits = await env.VEC.query(data[0], { topK: limit, returnMetadata: true });
-  return hits.matches.map((m: any) => ({
-    source: m.metadata.source,
-    score: Number(m.score.toFixed(3)),
-    text: m.metadata.text,
+  // Always fetch a full pool, so a passage further down can move up into a short list.
+  const { matches } = await env.VEC.query(data[0], { topK: POOL, returnMetadata: true });
+  if (!matches.length) return [];
+  const texts: string[] = matches.map((m: any) => m.metadata.text);
+  const { response } = await env.AI.run(RERANK, { query, contexts: texts.map((text) => ({ text })) });
+  const order = fuse(matches.length, [
+    matches.map((_: any, i: number) => i), // by meaning, as Vectorize returned them
+    byKeyword(query, texts),
+    [...response].sort((a: any, b: any) => b.score - a.score).map((r: any) => r.id),
+  ]);
+  // score stays the similarity from Vectorize, so it need not fall steadily down the list.
+  return order.slice(0, limit).map((i) => ({
+    source: matches[i].metadata.source,
+    score: Number(matches[i].score.toFixed(3)),
+    text: texts[i],
   }));
 }
 
@@ -56,7 +88,7 @@ export async function callTool(env: Env, name: string, args: Record<string, any>
     const query = String(args.query ?? "").trim();
     if (!query) throw new ToolError("query is required.");
     // Clamped rather than rejected: an agent guessing limit:100 should get results, not a lecture.
-    const limit = Math.min(Math.max(Number(args.limit) || 6, 1), 20);
+    const limit = Math.min(Math.max(Number(args.limit) || 6, 1), POOL);
     return { query, results: await retrieve(env, query, limit) };
   }
 
