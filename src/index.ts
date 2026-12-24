@@ -7,7 +7,7 @@ import { CORS, mcp } from "./mcp";
 const ENDPOINTS = {
   "GET  /api/search?q=&limit=": "Matching passages from the notes, verbatim, with sources.",
   "GET  /api/ask?q=": "A written answer with sources. Slower — a model writes it.",
-  "POST /api/ingest": "Re-index. Body: { chunks: [{ id, text, source }], delete?: [id] }.",
+  "POST /api/ingest": "Re-index. Body: { chunks: [{ id, text, source }], delete?: [id], wordsOnly?: true }.",
   "POST /mcp": "Model Context Protocol, JSON-RPC. Same tools.",
 };
 
@@ -49,9 +49,9 @@ async function handle(req: Request, env: Env): Promise<Response> {
 
   if (path === "/api/ingest" || path === "/ingest") {
     if (req.method !== "POST") return json({ error: "POST to ingest." }, 405);
-    const body = (await req.json()) as { chunks?: Chunk[]; delete?: string[] };
+    const body = (await req.json()) as { chunks?: Chunk[]; delete?: string[]; wordsOnly?: boolean };
     try {
-      return json(await ingest(env, body.chunks ?? [], body.delete ?? []));
+      return json(await ingest(env, body.chunks ?? [], body.delete ?? [], body.wordsOnly));
     } catch (err) {
       if (err instanceof ToolError) return json({ error: err.message }, 400);
       throw err;
