@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Walks the Obsidian wiki + every roadmap.md, chunks, POSTs to /ingest.
-// usage: BRAIN_TOKEN=... node scripts/ingest.mjs [--dry]
+// usage: BRAIN_TOKEN=... node scripts/ingest.mjs [--dry] [--words]
 import { readFileSync, readdirSync, lstatSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { homedir } from "node:os";
@@ -96,6 +96,9 @@ async function main() {
   const gone = [...prev].filter((id) => !now.has(id));
   console.log(`${chunks.length} chunks: ${fresh.length} new, ${gone.length} gone`);
   if (process.argv.includes("--dry")) return;
+  // once, after the first deploy with the word index: fill it with what was indexed before it existed
+  const old = process.argv.includes("--words") ? chunks.filter((c) => prev.has(c.id)) : [];
+  for (let i = 0; i < old.length; i += 50) console.log("words", i, await post({ chunks: old.slice(i, i + 50), wordsOnly: true }));
   // save after every batch so a run cut off by the Workers AI daily quota resumes, not restarts
   const save = () => writeFileSync(MANIFEST, JSON.stringify([...prev]));
   for (let i = 0; i < fresh.length; i += 50) {

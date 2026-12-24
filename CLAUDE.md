@@ -8,7 +8,7 @@ My notes, and search over them. A Cloudflare Worker with an open page at brain.j
 - `mac/` is the SwiftUI app (xcodegen). `MapLayout` mirrors `layout()` in the page, so change both
 - `scripts/ingest.mjs` indexes the vault, the journal's `_posts` and each repo's standard docs. It puts the file path in each passage and skips `jt-*`
 - `public/tokens.css` is the only place colour, type and space are set. `brand/BRAND.md` has the rules
-- Vectorize holds note chunks, Workers AI does embeddings and the answer. No model is trained; the notes stay the truth
+- Vectorize holds note chunks, D1 holds them again for keyword matching, Workers AI does embeddings and the answer. No model is trained; the notes stay the truth
 - A change to the page or its data is live only after a deploy: `env -u CLOUDFLARE_API_TOKEN npx wrangler deploy`. Tests: `node --test scripts/test.mjs`
 - The bearer token is a Worker secret. Never commit it
 

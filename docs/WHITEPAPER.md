@@ -32,8 +32,9 @@ it came from.
 `src/tools.ts` is the only file that knows how retrieval works. Two tools:
 
 - **`search_notes(q, limit)`** embeds the query, takes the 20 nearest
-  passages, reorders them by shared words and a reranker model, and returns
-  the best ones verbatim with sources.
+  passages and the 20 best word matches from the whole index (kept in D1),
+  orders them together with a reranker model, and returns the best ones
+  verbatim with sources.
 - **`ask_notes(q)`** runs the same search, then hands the passages to a
   Workers AI text model with instructions to answer only from them and cite.
 
