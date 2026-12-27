@@ -45,7 +45,7 @@ Reading the table (rechecked talli, echo and machaon by hand: numbers hold; `sty
 | echo | 49 | 3 | 12 | **0** | 2 | 2 | zero text styles, all fixed sizes |
 | keyrate | 10 | 4 | 19 | 1 | 2 | 9 | fixed sizes by nature, needs ScaledMetric |
 | numen | 8 | 1 | 9 | 0 | 0 | 7 | fixed fonts, no labels |
-| noema | 7 | 0 | 22 | 0 | 0 | 4 | macOS, fixed fonts |
+| ergot (ex-noema) | 8 | 13 | 0 (sizes go through `pt()`) | 0 | 3 | 16 | done 2026-12-27: contrast 4.5, headings, 28 pt Mac and 44 pt iOS targets. Not walked on a real iPhone |
 | pan | 15 | 8 | 1 | 3 | 0 | 10 | graph canvas needs audio/table alternative |
 | turing | 11 | 9 | 9 | 1 | 0 | 6 | fixed fonts |
 | coda | 19 | **1** | 0 | **1** | 6 | 22 | text styles missing, hex colors |
