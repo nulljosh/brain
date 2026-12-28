@@ -103,7 +103,7 @@ Current state only: what each project is doing and what ships next. Updated 2026
 
 - [ ] Joshua: App Store seller name to business; Melete and Patois Sign in with Apple checked on a real phone; Mailbag callback added in GCP Web client 1 and Google OAuth verification for Mailbag; Doorstock dashboard steps.
 
-- [ ] Flint (ex-Melete): renamed 2026-12-28, with a new ember icon, colours and a painting landing page. The GitHub repo is nulljosh/flint; the local folder is still melete, and the site stays melete.jaybulb.com (flint.jaybulb.com is not set up). Melete 3.1.1 is out (2026-11-21), with the daily idea seeded from X bookmarks. v3.1.0 was released 2026-11-01. Earlier status: iOS 3.1 was WAITING_FOR_REVIEW (submitted 2026-10-19), and Mac 3.1 was resubmitted 2026-10-25 with the Sign in with Apple entitlement and waits too. 3.2 (simpler feed, lamp splash, Melete name) is built and submits once 3.1 clears, with Joshua's yes. thinkpond. and hikko. still serve.
+- [ ] Flint (ex-Melete): home is flint.jaybulb.com, live publicly, with an ember icon and softened gold on near-black. Old hosts forward there. Ideas have New and Top lists; Build it turns an idea into a small web app in about 15 seconds, and every built app has a share link. Browsing needs no account. Mac has a bottom bar (Feed, Create, Profile). Not done: Build it not yet tested signed in on the live site; new iPhone and Mac versions not submitted; older wordy ideas not rewritten.
 
 - [ ] Comfrey (ex-Machaon): web 3.1 is live with the face scan, new icon and welcome screen. Mac 2.3.6 is live and still called Machaon. Next: bring 3.1 to the Mac app and submit it, scan on a real iPhone, one real Pro purchase. The Mac face scan merged 2026-12-28; not yet tried with a camera.
 
