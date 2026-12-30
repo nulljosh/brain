@@ -61,7 +61,8 @@ Current state only: what each project is doing and what ships next. Updated 2026
 - [ ] Joshua Tree: check PR 1564 (Davey and Echo) merged and released, finish Mailbag for the Pi, then test every new app on the real board. The older queue is in its docs/ROADMAP.md.
 
 - [ ] Paint job rollout (/paint-job): Nimble and Epiphany are done; Talli is started, then Elah, Flint, Bugle and the rest. Paused to save weekly usage.
-- [ ] New builds for Bugle (Mac), Elah, Talli, Airwell and Nimble carry today's fixes. Waiting on Joshua's yes to submit.
+- [ ] New builds for Bugle (Mac), Elah, Talli and Nimble carry today's fixes. Waiting on Joshua's yes to submit.
+- [ ] Airwell 2.0: Mac is in App Review (translated meditations, watch app, Mac widget, Pro subscriptions). iPhone 2.0 is uploaded and waits on screenshots before it is submitted.
 - [ ] Flamingo Map: App Store listing created (ASC 6839451677) on 2026-11-25. Version 2.0.0 is rejected under 2.1 (Information Needed); the landing is live (deployed 2026-11-26), and the reply is drafted and waits on a screen recording. Nothing sent.
 - [ ] Promo: /promo renders a 16:9 YouTube walkthrough and a 9:16 TikTok ad for ten apps (nimble, echo, elah, comfrey, hamurapi, atlin, sockeye, epiphany, tocks, plain). Six apps wait for retaken screenshots. Nothing is uploaded; YouTube Studio and TikTok need a sign-in first.
 - [ ] Grouse (ex-f4lc0n, ex-Hackrange): public and live at grouse.jaybulb.com (hackrange.jaybulb.com still serves). The first stable release waits on Joshua's yes; the loop handoff is in grouse/docs/LOOP-HANDOFF.md.
