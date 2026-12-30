@@ -18,7 +18,7 @@ const run = (cmd, ...args) => {
 // What each project is, for its colour. Anything not listed is a tool.
 const KINDS = {
   apps: "nimble epiphany talli echo patois comfrey melete mailbag kernel davey elah eponym bugle plain blackcomb airwell scrounger atlin sighting costanza cartons tocks keyrate flamingo temida stormy secretary pan homeqi dream fieldbook hormuz numen",
-  games: "coda hamurapi toroid gastown vancouvervice joshemon mirage duke",
+  games: "coda hamurapi toroid gastown vancouvervice joshemon dowser duke",
   science: "ergot turing evidna brain",
   writing: "notes journal plan things labs nulljosh.github.io ebooks",
 };

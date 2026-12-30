@@ -58,7 +58,7 @@ Reading the table (rechecked talli, echo and machaon by hand: numbers hold; `sty
 | mailbag | 11 | 2 | 2 | 1 | 0 | 2 | one-button app, label the button well |
 | atlin / scrounger / sighting / homeroom | 8 to 16 | 1 to 6 | 0 to 1 | 13 to 30 | 0 | 0 | clean text styles and no hex, thin labels. Map views need labels |
 | airwell | 9 | 1 | 0 | 8 | 0 | 3 | breathing guide: reduce motion is the whole feature, add it |
-| costanza, eponym, hamurapi, toroid, fieldbook, homeqi, mirage, duke | small | 0 to 6 | | | | | fill labels, add text styles |
+| costanza, eponym, hamurapi, toroid, fieldbook, homeqi, dowser, duke | small | 0 to 6 | | | | | fill labels, add text styles |
 
 Onboarding exists only in epiphany, kernel, machaon, temida (loose grep, verify per app). Empty states (`ContentUnavailableView`) are missing in gastown, cyllene, elah, airwell, pan and others with 0 hits.
 
