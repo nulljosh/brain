@@ -69,9 +69,9 @@ Current state only: what each project is doing and what ships next. Updated 2026
 - [ ] Grouse (ex-f4lc0n, ex-Hackrange): public and live at grouse.jaybulb.com (hackrange.jaybulb.com still serves). The first stable release waits on Joshua's yes; the loop handoff is in grouse/docs/LOOP-HANDOFF.md.
 - [ ] Keyrate: iOS and Mac 2.2.0 have been WAITING_FOR_REVIEW since 2026-11-06, not rejected. The iOS Resolution Center thread has an unsent reply draft and an empty review draft from the resubmit; clear the stale draft once Apple sign-in is back (Apple outage 2026-11-17). Nothing to resubmit.
 - [ ] Elah: 3.0.0 (Elah Pro) is with App Review on iPhone and Mac since 2026-12-30. The 3.1.0 store kit is in PR 47, not merged; its purchase test passed and the iPhone build is on TestFlight. Watch for 3.1.2 (a subscription on features that never change); chapter videos answer it. Steps are in elah/docs/LOOP-HANDOFF.md.
-- [ ] Secretary: test quiet hours by texting "quiet on" then "quiet off" to the Millie number. Everything in 10.1.2 is verified live.
-- [ ] Secretary: calendar free/busy to fill the availability note, and local events for fun ideas, are the next open lines on its roadmap.
-- [ ] Secretary: move calls to ElevenLabs Agents after the 2026-11-02 refill, per the roadmap's Next section.
+- [ ] Millie: test quiet hours by texting "quiet on" then "quiet off" to the Millie number. Everything in 10.1.2 is verified live.
+- [ ] Millie: calendar free/busy to fill the availability note, and local events for fun ideas, are the next open lines on its roadmap.
+- [ ] Millie: move calls to ElevenLabs Agents after the 2026-11-02 refill, per the roadmap's Next section.
 
 - [ ] Dowser (ex-Mirage): Apple is throttling sign-ins (two 503s), so retry in the morning; Joshua runs `! asc-login` and sends the code. Then the App Store record is created, both platforms upload and submit, on his yes.
 
