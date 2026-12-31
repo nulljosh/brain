@@ -108,7 +108,7 @@ Current state only: what each project is doing and what ships next. Updated 2026
 
 - [ ] Joshua: Echo (ex-Notate) 3.0 keyboard needs one real iPhone test (dictate into another app). The store name flips to Echo once the Mac build clears review. Then one real call test of meeting mode, and grade Dot v2.
 
-- [ ] Joshua: App Store seller name to business; Melete and Patois Sign in with Apple checked on a real phone; Mailbag callback added in GCP Web client 1 and Google OAuth verification for Mailbag; Doorstock dashboard steps.
+- [ ] Joshua: App Store seller name to business; Flint and Patois Sign in with Apple checked on a real phone; Mailbag callback added in GCP Web client 1 and Google OAuth verification for Mailbag; Doorstock dashboard steps.
 
 - [ ] Flint (ex-Melete): 3.4.0 is live at flint.jaybulb.com under Apache 2.0, with native macOS greys and blue (green, gold, navy and orange were turned down) and a recut trailer. Branch v4 holds 4.0 as a draft: built iPhone and Mac apps remember data, save PDFs, and have Change it and Undo (Mac tested only); the web toolbar and the Watch signing fix are in too. Not done: Build it signed in on the live site, a real iPhone test, the Project Folder Pack download, older wordy ideas not rewritten, and new iPhone and Mac versions not sent to Apple. The daily idea worker was redeployed 2026-12-30; its 05:00 run is still to be checked.
 
@@ -121,7 +121,7 @@ Current state only: what each project is doing and what ships next. Updated 2026
 
 - [ ] Joshua: Coda (ex-Quotestreak) blockers: Google Play, Microsoft Store and Flathub (v36 to v38), Discord (v48), the Stripe Payment Link and IAP (v89), store listings after 1.3.0 clears (v90), and an outside accessibility auditor (v98).
 
-- [ ] Master loop stopped by Joshua. Still open: Patois teach content for the other courses; Atlin and Melete UI rehaul; launch videos; hygiene sweep; Patois Sign in with Apple on a real device.
+- [ ] Master loop stopped by Joshua. Still open: Patois teach content for the other courses; Atlin and Flint UI rehaul; launch videos; hygiene sweep; Patois Sign in with Apple on a real device.
 
 - [ ] Joshua: buy a 1 TB NVMe for the Vancouver Vice Unreal rebuild. The old drive is gone, so the engine and project get reinstalled and rebuilt from the repo scripts.
 
