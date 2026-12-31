@@ -15,6 +15,7 @@ My notes, and search over them. A Cloudflare Worker with an open page at brain.j
 ## Notes (merged in from the old notes repo, 2026-12-23)
 
 - `notes/`: plain markdown. `notes/master.md` is the current state (projects, Ship Now). Edit in place, never stack "Updated" lines
+- `ios/`: the notes app for iPhone and Mac, with a Watch app that carries the published notes offline (xcodegen). No store listing
 - `scripts/sync.sh`: `notes/` -> Obsidian vault -> search index, one way. `/save` runs it
 - `scripts/sync-reminders.sh`: Apple Reminders -> `notes/reminders.md` (local only)
 - This repo is public: no money figures, family, health, legal, addresses, phone numbers or other people's details. `notes/reminders.md`, `attachments/` and `re/` stay local (gitignored)
